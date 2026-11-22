@@ -2,6 +2,10 @@
 
 changes users see, newest first. the version is `version` in `plugin.toml`.
 
+## 0.3.1 - 2026-11-22
+
+- `tabs: "pills"`: the active tab gets an accent border and accent tint (or the tab's own color), and inactive tab names are dimmer, so the active tab stands out also in opaque windows
+
 ## 0.3.0 - 2026-11-12
 
 - new `tabs` config option (`"pills"`, `"bar"`, `"off"`, default `"pills"`): backs tabs with frosted pills or a frosted bar and makes the active tab opaque, so tab names stay readable in translucent glass windows

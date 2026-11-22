@@ -352,6 +352,9 @@ local TABS_CSS: { [string]: string } = {
 			background: color-mix(in srgb, var(--tv-bg, var(--card)) 72%, transparent);
 			box-shadow: inset 0 0 0 1px var(--l2);
 		}
+		html #tabbar .tt:not(.on) {
+			color: var(--t2);
+		}
 		html #tabbar :is(.tn-session-tab, .tn-host-tab, .tt:not(.on), .tb-add:not(.open), .icon-btn:not(.open, [aria-pressed='true'])):hover {
 			background: color-mix(in srgb, var(--tv-bg, var(--card)) 88%, transparent);
 		}
@@ -363,8 +366,8 @@ local TABS_CSS: { [string]: string } = {
 		}
 		html #tabbar :is(.tt.on, .tb-fill) {
 			color: var(--t1);
-			background: var(--tv-bg, var(--card));
-			box-shadow: inset 0 0 0 1px var(--l3);
+			background: color-mix(in srgb, var(--tv-bg, var(--card)) 90%, var(--accent));
+			box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, var(--l3));
 		}
 		html #tabbar :is(.tt.on, .tb-fill)[data-tc] {
 			background: color-mix(in srgb, var(--tv-bg, var(--card)) 82%, var(--tc));
