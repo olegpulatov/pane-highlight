@@ -10,6 +10,7 @@ features:
 
 - active pane: inset border and a tint of the accent color over the terminal background, tint % separate for light and dark appearance (`light-dark()`). the tint is an opaque background on purpose: in a translucent window the active pane reads better, and the translucent inactive panes keep focus on it. never turn it into a translucent layer
 - single pane: off by default; config `single: true` marks also a pane shown alone (the only pane of a tab, or a zoomed pane), so it stands out of a translucent window. tern classes: alone `.on.lone`, zoomed `.on`, split `.on.multi`
+- tab bar: config `tabs` (`"pills"`, `"bar"`, `"off"`, default `"pills"`): `"pills"` gives each tab, session chip and button a frosted `--tv-bg` pill and the active tab an opaque `--tv-bg` pill; `"bar"` puts a frosted `--tv-bg` strip across `#tabbar` with an opaque active tab; `"off"` installs an empty sheet
 - inactive panes: dimmed
 - rules: ordered `{user?, host?, color}`; colors are palette names or css colors; user palette entries add to the built-in one. the innermost login decides (`sudo -i` inside `ssh deploy@web1` is root); for it, the first matching rule wins
 - detection: running command line from `cx.session:pane("@focused")` and command events, split into commands at `;`, `&&`, `||`, `|` (`ssh`, `tern ssh`, `su`, `sudo`, `sudo su`; no user = root); remembered logins per pane (a line that is one interactive login: `ssh host`, `su`, `sudo -i`; not `ssh host cmd` or lines with separators), taken off on `exit`/`logout`, on a non-zero finish of the line that added them, and on a `cwd` event back to a directory a login was typed in (Ctrl-D; ignored while a command runs or within `CWD_GUARD_MS` of a command start/finish, and right after `exit`); the pane's foreground program from `tern process <pane> --json` (outermost ssh; foreground pid = child pid means the pane's own shell, which clears remembered logins); remoting host name and login user from `cx.hosts`; tern's own user. checked again on focus, command start/finish and `cwd` change
@@ -25,7 +26,7 @@ limits, by tern: inactive panes have no per-pane css hook, so only the active pa
 
 testing: the plugin uses luau-only syntax, so there is no `check.lua`; verify live with `tern plugin reload` in a test window. css rendering can be checked without touching user windows: `tern serve --control SOCK`, `tern ctl --control SOCK css pane-highlight FILE`, `split right`, `dump SELECTOR`, `appearance dark`, `shot NAME`
 
-styling relies on tern's internal pane selectors (`.tn-pane.on`, `.tn-pane.headed`, `.tn-head`, `.tn-body`, `.tn-veil`); they are undocumented and may change between tern versions.
+styling relies on tern's internal pane and tab-bar selectors (`.tn-pane.on`, `.tn-pane.headed`, `.tn-head`, `.tn-body`, `.tn-veil`, `#tabbar`, `.tt`, `.tb-fill`, `.tn-session-tab`, `.tn-host-tab`); they are undocumented and may change between tern versions.
 
 keep it readable and maintainable for future contributors. code, tooling, and documentation must earn their place.
 

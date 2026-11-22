@@ -2,6 +2,10 @@
 
 changes users see, newest first. the version is `version` in `plugin.toml`.
 
+## 0.3.0 - 2026-11-12
+
+- new `tabs` config option (`"pills"`, `"bar"`, `"off"`, default `"pills"`): backs tabs with frosted pills or a frosted bar and makes the active tab opaque, so tab names stay readable in translucent glass windows
+
 ## 0.2.0 - 2026-10-22
 
 - new `single` config switch: also mark a pane shown alone, the only pane of a tab or a zoomed one. off by default; with it on, a single pane gets the border, the opaque tint and rule colors, so it stands out of a translucent window

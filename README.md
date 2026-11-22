@@ -11,6 +11,7 @@ https://github.com/user-attachments/assets/787ace79-21af-477f-9410-4f8886717fa4
 - active pane: border and an opaque tint of the accent color. in a translucent window the active pane reads better and the translucent inactive panes keep the focus on it
 - other panes: dimmed
 - a pane shown alone (the only pane, or zoomed): unmarked by default; `"single": true` marks it too
+- tab bar: `"tabs": "pills"` (default) puts a frosted pill behind each tab and an opaque pill on the active tab so tab names stay readable in translucent windows; `"bar"` puts a frosted strip across the whole tab bar; `"off"` leaves the tab bar untouched
 - rules: while the active pane works as a matching user or on a matching host, border and tint take the rule's color; back to accent when the session ends or focus moves
 
 out of the box: `root` ember, `prod-*` hosts red, `dev-*` hosts mint.
@@ -33,7 +34,7 @@ limits:
 - only the active pane gets the rule color; tern gives inactive panes no per-pane style hook
 - sudo's cached password ("no password for 5 minutes") is per terminal and not visible to plugins; a prompt module such as starship's `sudo` shows it
 
-styling uses tern's internal pane selectors (`.tn-pane.on`, `.tn-pane.headed`, `.tn-head`, `.tn-body`, `.tn-veil`). a tern update may rename them; then the highlight disappears until the plugin is updated.
+styling uses tern's internal pane and tab-bar selectors (`.tn-pane.on`, `.tn-pane.headed`, `.tn-head`, `.tn-body`, `.tn-veil`, `#tabbar`, `.tt`, `.tb-fill`, `.tn-session-tab`, `.tn-host-tab`). a tern update may rename them; then the highlight disappears until the plugin is updated.
 
 ## install
 
@@ -60,6 +61,7 @@ defaults:
   "border": 1,
   "dim": 0.3,
   "single": false,
+  "tabs": "pills",
   "colors": {},
   "rules": [
     { "user": "root", "color": "ember" },
@@ -73,6 +75,7 @@ defaults:
 - `border`: border width in px, 0 = none. its color follows the tint color
 - `dim`: veil opacity over inactive panes, 0 = no dimming
 - `single`: `true` also marks a pane shown alone, the only pane of a tab or a zoomed one: border, tint and rule colors. useful in translucent windows, where a single pane is hard to see
+- `tabs`: tab bar backing for translucent windows: `"pills"` (frosted pill per tab and button, opaque active tab), `"bar"` (frosted strip across `#tabbar`, opaque active tab), or `"off"` (tern's default tab bar)
 - `colors`: your own named colors; they add to or replace the built-in palette: `amber` `#F2B04C`, `red` `#E85B5B`, `magma` `#FF7A3D`, `ember` `#b84a2c`, `sage` `#6a9a6a`, `mint` `#35C28A`, `sky` `#6FB3FF`, `blue` `#5AA4FF`, `cyan` `#3FD3FF`, `rose` `#e5b4d4`
 - `rules`: each has `color` (palette name or any css color) and `user`, `host`, or both. `host` takes `*` and `?` globs and matches the name as typed after `ssh`, so ssh config aliases work. the innermost login decides (`sudo -i` inside `ssh deploy@web1` is `root`); for it, rules are checked in order and the first match wins. your `rules` replace the default list
 

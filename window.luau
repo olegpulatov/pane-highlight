@@ -9,6 +9,7 @@ local DEFAULT_TINT_DARK = 5
 local DEFAULT_BORDER = 1 -- px, 0 = none
 local DEFAULT_DIM = 0.3 -- veil opacity over inactive panes, 0 = off
 local DEFAULT_SINGLE = false -- also mark a pane shown alone: the only pane, or zoomed
+local DEFAULT_TABS = "pills" -- tab bar style in translucent windows: "pills", "bar" or "off"
 local DEFAULT_COLOR = "var(--accent)"
 local PALETTE: { [string]: string } = {
 	amber = "#F2B04C",
@@ -64,7 +65,7 @@ local SUDO_VALUE_OPTS: { [string]: boolean } = {
 
 local config_path = tern.plugin.data .. "/config.json"
 local tint_light, tint_dark = DEFAULT_TINT_LIGHT, DEFAULT_TINT_DARK
-local border, dim, single = DEFAULT_BORDER, DEFAULT_DIM, DEFAULT_SINGLE
+local border, dim, single, tabs = DEFAULT_BORDER, DEFAULT_DIM, DEFAULT_SINGLE, DEFAULT_TABS
 local colors: { [string]: string } = table.clone(PALETTE)
 local rules: { Rule } = DEFAULT_RULES
 
@@ -96,6 +97,10 @@ if tern.fs.exists(config_path) then
 	local user_single = expect(config.single, "boolean", "single")
 	if user_single ~= nil then
 		single = user_single
+	end
+	tabs = expect(config.tabs, "string", "tabs") or tabs
+	if tabs ~= "pills" and tabs ~= "bar" and tabs ~= "off" then
+		fail('tabs must be "pills", "bar" or "off"')
 	end
 	for name, value in expect(config.colors, "table", "colors") or {} do
 		colors[name] = expect(value, "string", "colors." .. tostring(name))
@@ -340,6 +345,63 @@ end
 -- The tint is an opaque background: the active pane stands out of a translucent window.
 -- Tern marks the active pane `.on`; `.multi` while the tab shows more than one pane.
 local ACTIVE = if single then ".tn-stage .tn-pane.on" else ".tn-stage .tn-pane.on.multi"
+local TABS_CSS: { [string]: string } = {
+	pills = [[
+		html #tabbar :is(.tn-session-tab, .tn-host-tab, .tt:not(.on), .tb-add:not(.open), .icon-btn:not(.open, [aria-pressed='true'])) {
+			color: var(--t1);
+			background: color-mix(in srgb, var(--tv-bg, var(--card)) 72%, transparent);
+			box-shadow: inset 0 0 0 1px var(--l2);
+		}
+		html #tabbar :is(.tn-session-tab, .tn-host-tab, .tt:not(.on), .tb-add:not(.open), .icon-btn:not(.open, [aria-pressed='true'])):hover {
+			background: color-mix(in srgb, var(--tv-bg, var(--card)) 88%, transparent);
+		}
+		html #tabbar :is(.tn-session-tab, .tn-host-tab, .tt:not(.on), .tb-add:not(.open), .icon-btn:not(.open, [aria-pressed='true'])):active {
+			background: color-mix(in srgb, var(--tv-bg, var(--card)) 94%, transparent);
+		}
+		html #tabbar :is(.tn-session-tab .ico, .tt .tn-face:not([data-st]), .tt .sub) {
+			color: var(--t2);
+		}
+		html #tabbar :is(.tt.on, .tb-fill) {
+			color: var(--t1);
+			background: var(--tv-bg, var(--card));
+			box-shadow: inset 0 0 0 1px var(--l3);
+		}
+		html #tabbar :is(.tt.on, .tb-fill)[data-tc] {
+			background: color-mix(in srgb, var(--tv-bg, var(--card)) 82%, var(--tc));
+		}
+		html #tabbar .tb-tabs.flying .tt.on {
+			background: transparent;
+			box-shadow: none;
+		}
+	]],
+	bar = [[
+		html #tabbar {
+			background: color-mix(in srgb, var(--tv-bg, var(--card)) 82%, transparent);
+			-webkit-backdrop-filter: var(--pop-filter);
+			backdrop-filter: var(--pop-filter);
+		}
+		html #tabbar :is(.tn-session-tab, .tn-host-tab, .tt, .tb-add:not(.open), .icon-btn:not(.open, [aria-pressed='true'])) {
+			color: var(--t1);
+		}
+		html #tabbar :is(.tn-session-tab .ico, .tt .tn-face:not([data-st]), .tt .sub) {
+			color: var(--t2);
+		}
+		html #tabbar :is(.tt.on, .tb-fill) {
+			color: var(--t1);
+			background: var(--tv-bg, var(--card));
+			box-shadow: inset 0 0 0 1px var(--l3);
+		}
+		html #tabbar :is(.tt.on, .tb-fill)[data-tc] {
+			background: color-mix(in srgb, var(--tv-bg, var(--card)) 82%, var(--tc));
+		}
+		html #tabbar .tb-tabs.flying .tt.on {
+			background: transparent;
+			box-shadow: none;
+		}
+	]],
+	off = "",
+}
+tern.css("pane-highlight-tabs", TABS_CSS[tabs])
 local shown: string? = nil
 local function set_style(color: string)
 	if color == shown then
