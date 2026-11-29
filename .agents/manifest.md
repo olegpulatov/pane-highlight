@@ -8,7 +8,7 @@ tern window plugin that marks the active pane in split views (optionally also a 
 
 features:
 
-- active pane: inset border and a tint of the accent color over the terminal background, tint % separate for light and dark appearance (`light-dark()`). the tint is an opaque background on purpose: in a translucent window the active pane reads better, and the translucent inactive panes keep focus on it. never turn it into a translucent layer
+- active pane: inset border and a tint of the accent color over the terminal background, tint % separate for light and dark appearance (`light-dark()`). the tint is an opaque background on purpose: in a translucent window the active pane reads better, and the translucent inactive panes keep focus on it. never turn it into a translucent layer. the body border is a `.tn-body::after` overlay above the content, so it shows on every pane type (file and similar panes fill the body with an opaque view that covered a plain box-shadow); the tint stays under such views
 - single pane: off by default; config `single: true` marks also a pane shown alone (the only pane of a tab, or a zoomed pane), so it stands out of a translucent window. tern classes: alone `.on.lone`, zoomed `.on`, split `.on.multi`
 - tab bar: config `tabs` (`"pills"`, `"bar"`, `"off"`, default `"pills"`): `"pills"` gives each tab, session chip and button a frosted `--tv-bg` pill, dims inactive tab names, and marks the active tab with an opaque `--tv-bg` pill bordered with the accent and tinted with it (tinted with `--tc` when the tab has its own color), so it stands out also in an opaque window; `"bar"` puts a frosted `--tv-bg` strip across `#tabbar` with an opaque active tab; `"off"` installs an empty sheet
 - inactive panes: dimmed

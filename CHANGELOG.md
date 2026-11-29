@@ -2,6 +2,10 @@
 
 changes users see, newest first. the version is `version` in `plugin.toml`.
 
+## 0.3.2 - 2026-11-30
+
+- the active pane border shows on every pane type: file panes and other panes that fill the pane with their own view got only the header marked before. the tint still shows only where the pane does not paint its own background
+
 ## 0.3.1 - 2026-11-22
 
 - `tabs: "pills"`: the active tab gets an accent border and accent tint (or the tab's own color), and inactive tab names are dimmer, so the active tab stands out also in opaque windows

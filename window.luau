@@ -420,12 +420,19 @@ local function set_style(color: string)
 				color-mix(in srgb, var(--tv-bg), %s %g%%)
 			);
 		}
-		ACTIVE:not(.headed) .tn-body {
-			box-shadow: inset 0 0 0 var(--ph-border) var(--ph-color) !important;
+		ACTIVE :is(.tn-head, .tn-body) {
 			background: var(--ph-bg) !important;
 		}
-		ACTIVE.headed :is(.tn-head, .tn-body) {
-			background: var(--ph-bg) !important;
+		/* Drawn over the content: file, browser and other panes fill the body with an opaque view. */
+		ACTIVE .tn-body::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+			pointer-events: none;
+		}
+		ACTIVE:not(.headed) .tn-body::after {
+			box-shadow: inset 0 0 0 var(--ph-border) var(--ph-color);
 		}
 		ACTIVE.headed .tn-head {
 			box-shadow:
@@ -434,11 +441,11 @@ local function set_style(color: string)
 				inset calc(-1 * var(--ph-border)) 0 0 0 var(--ph-color),
 				inset 0 -1px 0 var(--l1) !important;
 		}
-		ACTIVE.headed .tn-body {
+		ACTIVE.headed .tn-body::after {
 			box-shadow:
 				inset 0 calc(-1 * var(--ph-border)) 0 0 var(--ph-color),
 				inset var(--ph-border) 0 0 0 var(--ph-color),
-				inset calc(-1 * var(--ph-border)) 0 0 0 var(--ph-color) !important;
+				inset calc(-1 * var(--ph-border)) 0 0 0 var(--ph-color);
 		}
 		.tn-stage .tn-pane.dim .tn-veil {
 			opacity: %g !important;

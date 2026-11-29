@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/787ace79-21af-477f-9410-4f8886717fa4
 
 ## features
 
-- active pane: border and an opaque tint of the accent color. in a translucent window the active pane reads better and the translucent inactive panes keep the focus on it
+- active pane: border and an opaque tint of the accent color. in a translucent window the active pane reads better and the translucent inactive panes keep the focus on it. the border marks every pane type; file and similar panes paint their own background, so there the tint shows only in the header
 - other panes: dimmed
 - a pane shown alone (the only pane, or zoomed): unmarked by default; `"single": true` marks it too
 - tab bar: `"tabs": "pills"` (default) puts a frosted pill behind each tab so tab names stay readable in translucent windows; the active tab gets an opaque pill with an accent border and tint, like the active pane (a tab with its own color keeps that color as tint); `"bar"` puts a frosted strip across the whole tab bar; `"off"` leaves the tab bar untouched
